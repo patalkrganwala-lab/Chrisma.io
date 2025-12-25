@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Merry Christmas 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* 🔒 PREVENT WHITE FLASH */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0b132b; /* FORCE DARK */
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(180deg, #0b132b, #000);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+/* 🎄 Merry Christmas */
+#merry {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #0b132b, #000); /* COVER SCREEN */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 15px #ffeb99,
+    0 0 30px #ffd700;
+  animation: sparkle 2s infinite alternate;
+  z-index: 9999;
+}
+
+@keyframes sparkle {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+/* 🎁 Big Box */
+#bigBox {
+  margin-top: 35vh;
+}
+
+.big-box {
+  font-size: 120px;
+  cursor: pointer;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* 💌 Letter */
+.letter {
+  max-width: 92%;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.12);
+  padding: 26px;
+  border-radius: 18px;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 15.5px;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeUp 2.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ❄ Snow */
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎄 Merry Christmas -->
+<div id="merry">🎄 Merry Christmas ✨</div>
+
+<!-- 🎁 Big Box -->
+<div id="bigBox" class="hidden">
+  <div class="big-box" onclick="openGift()">🎁</div>
+  <p>Tap to open</p>
+</div>
+
+<!-- 💌 Letter -->
+<div id="letter" class="hidden">
+  <div class="letter">
+    <p>Merry Christmas 🎄</p>
+    <p>May this season bring warmth, peace, and quiet moments that feel safe and comforting.</p>
+    <p>Wishing you calm days, gentle nights, and memories that stay long after the lights fade.</p>
+    <p>May kindness find you, comfort stay with you, and happiness grow in the simplest ways ✨</p>
+  </div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgSong" autoplay muted loop>
+  <source src="blue-yung-kai.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// 🔊 Enable sound on first interaction
+function enableSound() {
+  const song = document.getElementById("bgSong");
+  song.muted = false;
+  song.volume = 0.8;
+  song.play().catch(() => {});
+  document.removeEventListener("click", enableSound);
+  document.removeEventListener("touchstart", enableSound);
+}
+document.addEventListener("click", enableSound, { once: true });
+document.addEventListener("touchstart", enableSound, { once: true });
+
+// 🎄 Intro → show big box
+setTimeout(() => {
+  const merry = document.getElementById("merry");
+  merry.classList.add("fade-out");
+
+  setTimeout(() => {
+    merry.remove();
+    document.getElementById("bigBox").classList.remove("hidden");
+  }, 1800);
+}, 2500);
+
+// 🎁 Open gift
+function openGift() {
+  const box = document.getElementById("bigBox");
+  box.classList.add("fade-out");
+
+  setTimeout(() => {
+    box.classList.add("hidden");
+    document.getElementById("letter").classList.remove("hidden");
+  }, 1800);
+}
+
+// ❄ Snow
+for (let i = 0; i < 35; i++) {
+  const s = document.createElement("div");
+  s.className = "snow";
+  s.innerHTML = "❄";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = Math.random() * 10 + 8 + "px";
+  s.style.animationDuration = Math.random() * 8 + 6 + "s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
